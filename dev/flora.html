@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>SUNWARD — Flora preview (terrain · path · vegetation)</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #f3d8a9; }
+      canvas { display: block; width: 100vw; height: 100vh; }
+      #hint {
+        position: fixed; left: 14px; bottom: 12px; padding: 6px 10px; border-radius: 8px;
+        font: 11px/1.5 ui-monospace, Menlo, monospace; color: #3d3320; background: rgba(255, 247, 228, 0.72);
+        pointer-events: none; user-select: none; white-space: pre;
+      }
+      #hint.hidden { display: none; }
+    </style>
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <div id="hint">flora preview · drag to orbit · wheel zoom · WASD move · H hide · ?z=-200&drive=8&q=2</div>
+    <script type="module" src="/dev/flora-preview.js"></script>
+  </body>
+</html>

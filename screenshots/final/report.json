@@ -1,0 +1,795 @@
+{
+  "startTime": "2026-12-15T00:42:26.214Z",
+  "shots": [
+    {
+      "name": "01-title",
+      "file": "screenshots/final/01-title.png",
+      "stats": {
+        "phase": "title",
+        "ready": true,
+        "fps": 60.3,
+        "drawCalls": 461,
+        "triangles": 2954375,
+        "geometries": 222,
+        "textures": 24,
+        "pos": {
+          "x": 0.5,
+          "y": 10,
+          "z": -12.2
+        },
+        "speedKmh": 18,
+        "petals": 0,
+        "distance": 0,
+        "boost": 1,
+        "cameraMode": "Chase",
+        "quality": 2,
+        "photoMode": false,
+        "muted": false,
+        "modules": {
+          "sky": true,
+          "castle": true,
+          "terrain": true,
+          "path": true,
+          "vegetation": true,
+          "powerlines": true,
+          "ambient": true,
+          "collectibles": true,
+          "landmarks": true,
+          "cyclist": true,
+          "audio": true
+        }
+      }
+    },
+    {
+      "name": "02-chase-start",
+      "file": "screenshots/final/02-chase-start.png",
+      "stats": {
+        "phase": "riding",
+        "ready": true,
+        "fps": 41.4,
+        "drawCalls": 472,
+        "triangles": 3468934,
+        "geometries": 233,
+        "textures": 24,
+        "pos": {
+          "x": 5,
+          "y": 7.5,
+          "z": -46.3
+        },
+        "speedKmh": 22.3,
+        "petals": 3,
+        "distance": 34,
+        "boost": 1,
+        "cameraMode": "Chase",
+        "quality": 2,
+        "photoMode": false,
+        "muted": false,
+        "modules": {
+          "sky": true,
+          "castle": true,
+          "terrain": true,
+          "path": true,
+          "vegetation": true,
+          "powerlines": true,
+          "ambient": true,
+          "collectibles": true,
+          "landmarks": true,
+          "cyclist": true,
+          "audio": true
+        }
+      }
+    },
+    {
+      "name": "03-cruise",
+      "file": "screenshots/final/03-cruise.png",
+      "stats": {
+        "phase": "riding",
+        "ready": true,
+        "fps": 46.9,
+        "drawCalls": 458,
+        "triangles": 2696809,
+        "geometries": 242,
+        "textures": 24,
+        "pos": {
+          "x": 11.4,
+          "y": 4.8,
+          "z": -123.3
+        },
+        "speedKmh": 48.5,
+        "petals": 9,
+        "distance": 111.5,
+        "boost": 1,
+        "cameraMode": "Chase",
+        "quality": 2,
+        "photoMode": false,
+        "muted": false,
+        "modules": {
+          "sky": true,
+          "castle": true,
+          "terrain": true,
+          "path": true,
+          "vegetation": true,
+          "powerlines": true,
+          "ambient": true,
+          "collectibles": true,
+          "landmarks": true,
+          "cyclist": true,
+          "audio": true
+        }
+      }
+    },
+    {
+      "name": "04-boost",
+      "file": "screenshots/final/04-boost.png",
+      "stats": {
+        "phase": "riding",
+        "ready": true,
+        "fps": 46.1,
+        "drawCalls": 479,
+        "triangles": 2814067,
+        "geometries": 252,
+        "textures": 24,
+        "pos": {
+          "x": -10.6,
+          "y": 4.5,
+          "z": -231.8
+        },
+        "speedKmh": 71.8,
+        "petals": 19,
+        "distance": 222.7,
+        "boost": 0.93,
+        "cameraMode": "Chase",
+        "quality": 2,
+        "photoMode": false,
+        "muted": false,
+        "modules": {
+          "sky": true,
+          "castle": true,
+          "terrain": true,
+          "path": true,
+          "vegetation": true,
+          "powerlines": true,
+          "ambient": true,
+          "collectibles": true,
+          "landmarks": true,
+          "cyclist": true,
+          "audio": true
+        }
+      }
+    },
+    {
+      "name": "05-hop",
+      "file": "screenshots/final/05-hop.png",
+      "stats": {
+        "phase": "riding",
+        "ready": true,
+        "fps": 25,
+        "drawCalls": 442,
+        "triangles": 2283745,
+        "geometries": 252,
+        "textures": 24,
+        "pos": {
+          "x": 1.1,
+          "y": 2.7,
+          "z": -284
+        },
+        "speedKmh": 50.1,
+        "petals": 23,
+        "distance": 276.5,
+        "boost": 1,
+        "cameraMode": "Chase",
+        "quality": 2,
+        "photoMode": false,
+        "muted": false,
+        "modules": {
+          "sky": true,
+          "castle": true,
+          "terrain": true,
+          "path": true,
+          "vegetation": true,
+          "powerlines": true,
+          "ambient": true,
+          "collectibles": true,
+          "landmarks": true,
+          "cyclist": true,
+          "audio": true
+        }
+      }
+    },
+    {
+      "name": "07-cinematic",
+      "file": "screenshots/final/07-cinematic.png",
+      "stats": {
+        "phase": "riding",
+        "ready": true,
+        "fps": 28.5,
+        "drawCalls": 446,
+        "triangles": 1974701,
+        "geometries": 259,
+        "textures": 24,
+        "pos": {
+          "x": 19.5,
+          "y": 2.9,
+          "z": -349.1
+        },
+        "speedKmh": 47.6,
+        "petals": 26,
+        "distance": 344.8,
+        "boost": 1,
+        "cameraMode": "Cinematic",
+        "quality": 2,
+        "photoMode": false,
+        "muted": false,
+        "modules": {
+          "sky": true,
+          "castle": true,
+          "terrain": true,
+          "path": true,
+          "vegetation": true,
+          "powerlines": true,
+          "ambient": true,
+          "collectibles": true,
+          "landmarks": true,
+          "cyclist": true,
+          "audio": true
+        }
+      }
+    },
+    {
+      "name": "08-low",
+      "file": "screenshots/final/08-low.png",
+      "stats": {
+        "phase": "riding",
+        "ready": true,
+        "fps": 30.2,
+        "drawCalls": 454,
+        "triangles": 1842027,
+        "geometries": 267,
+        "textures": 24,
+        "pos": {
+          "x": -0.5,
+          "y": 7.6,
+          "z": -415.1
+        },
+        "speedKmh": 46.7,
+        "petals": 31,
+        "distance": 414.2,
+        "boost": 1,
+        "cameraMode": "Low & Fast",
+        "quality": 2,
+        "photoMode": false,
+        "muted": false,
+        "modules": {
+          "sky": true,
+          "castle": true,
+          "terrain": true,
+          "path": true,
+          "vegetation": true,
+          "powerlines": true,
+          "ambient": true,
+          "collectibles": true,
+          "landmarks": true,
+          "cyclist": true,
+          "audio": true
+        }
+      }
+    },
+    {
+      "name": "09-vista",
+      "file": "screenshots/final/09-vista.png",
+      "stats": {
+        "phase": "riding",
+        "ready": true,
+        "fps": 50.3,
+        "drawCalls": 426,
+        "triangles": 1511081,
+        "geometries": 267,
+        "textures": 24,
+        "pos": {
+          "x": -8.7,
+          "y": 10.7,
+          "z": -467.8
+        },
+        "speedKmh": 47.5,
+        "petals": 35,
+        "distance": 468.1,
+        "boost": 1,
+        "cameraMode": "Vista",
+        "quality": 2,
+        "photoMode": false,
+        "muted": false,
+        "modules": {
+          "sky": true,
+          "castle": true,
+          "terrain": true,
+          "path": true,
+          "vegetation": true,
+          "powerlines": true,
+          "ambient": true,
+          "collectibles": true,
+          "landmarks": true,
+          "cyclist": true,
+          "audio": true
+        }
+      }
+    },
+    {
+      "name": "06-meadow",
+      "file": "screenshots/final/06-meadow.png",
+      "stats": {
+        "phase": "riding",
+        "ready": true,
+        "fps": 60,
+        "drawCalls": 449,
+        "triangles": 1971967,
+        "geometries": 273,
+        "textures": 24,
+        "pos": {
+          "x": 26.4,
+          "y": 18.4,
+          "z": -478
+        },
+        "speedKmh": 1.3,
+        "petals": 37,
+        "distance": 528.4,
+        "boost": 1,
+        "cameraMode": "Chase",
+        "quality": 2,
+        "photoMode": false,
+        "muted": false,
+        "modules": {
+          "sky": true,
+          "castle": true,
+          "terrain": true,
+          "path": true,
+          "vegetation": true,
+          "powerlines": true,
+          "ambient": true,
+          "collectibles": true,
+          "landmarks": true,
+          "cyclist": true,
+          "audio": true
+        }
+      }
+    },
+    {
+      "name": "06b-orbit-look",
+      "file": "screenshots/final/06b-orbit-look.png",
+      "stats": {
+        "phase": "riding",
+        "ready": true,
+        "fps": 57.1,
+        "drawCalls": 441,
+        "triangles": 1628973,
+        "geometries": 273,
+        "textures": 24,
+        "pos": {
+          "x": 26.5,
+          "y": 18.4,
+          "z": -478
+        },
+        "speedKmh": 0,
+        "petals": 37,
+        "distance": 528.4,
+        "boost": 1,
+        "cameraMode": "Chase",
+        "quality": 2,
+        "photoMode": false,
+        "muted": false,
+        "modules": {
+          "sky": true,
+          "castle": true,
+          "terrain": true,
+          "path": true,
+          "vegetation": true,
+          "powerlines": true,
+          "ambient": true,
+          "collectibles": true,
+          "landmarks": true,
+          "cyclist": true,
+          "audio": true
+        }
+      }
+    },
+    {
+      "name": "10-route-240",
+      "file": "screenshots/final/10-route-240.png",
+      "stats": {
+        "phase": "riding",
+        "ready": true,
+        "fps": 47,
+        "drawCalls": 474,
+        "triangles": 2616957,
+        "geometries": 273,
+        "textures": 24,
+        "pos": {
+          "x": -10,
+          "y": 4.2,
+          "z": -240.6
+        },
+        "speedKmh": 1,
+        "petals": 38,
+        "distance": 529.1,
+        "boost": 1,
+        "cameraMode": "Chase",
+        "quality": 2,
+        "photoMode": false,
+        "muted": false,
+        "modules": {
+          "sky": true,
+          "castle": true,
+          "terrain": true,
+          "path": true,
+          "vegetation": true,
+          "powerlines": true,
+          "ambient": true,
+          "collectibles": true,
+          "landmarks": true,
+          "cyclist": true,
+          "audio": true
+        }
+      }
+    },
+    {
+      "name": "11-route-240-riding",
+      "file": "screenshots/final/11-route-240-riding.png",
+      "stats": {
+        "phase": "riding",
+        "ready": true,
+        "fps": 52.4,
+        "drawCalls": 454,
+        "triangles": 2414688,
+        "geometries": 273,
+        "textures": 24,
+        "pos": {
+          "x": -2.3,
+          "y": 3,
+          "z": -274.9
+        },
+        "speedKmh": 48.6,
+        "petals": 41,
+        "distance": 564.3,
+        "boost": 1,
+        "cameraMode": "Chase",
+        "quality": 2,
+        "photoMode": false,
+        "muted": false,
+        "modules": {
+          "sky": true,
+          "castle": true,
+          "terrain": true,
+          "path": true,
+          "vegetation": true,
+          "powerlines": true,
+          "ambient": true,
+          "collectibles": true,
+          "landmarks": true,
+          "cyclist": true,
+          "audio": true
+        }
+      }
+    },
+    {
+      "name": "12-route-520",
+      "file": "screenshots/final/12-route-520.png",
+      "stats": {
+        "phase": "riding",
+        "ready": true,
+        "fps": 28.8,
+        "drawCalls": 450,
+        "triangles": 2116498,
+        "geometries": 273,
+        "textures": 24,
+        "pos": {
+          "x": 8.3,
+          "y": 10.2,
+          "z": -520.6
+        },
+        "speedKmh": 1.1,
+        "petals": 42,
+        "distance": 564.9,
+        "boost": 1,
+        "cameraMode": "Chase",
+        "quality": 2,
+        "photoMode": false,
+        "muted": false,
+        "modules": {
+          "sky": true,
+          "castle": true,
+          "terrain": true,
+          "path": true,
+          "vegetation": true,
+          "powerlines": true,
+          "ambient": true,
+          "collectibles": true,
+          "landmarks": true,
+          "cyclist": true,
+          "audio": true
+        }
+      }
+    },
+    {
+      "name": "13-route-520-riding",
+      "file": "screenshots/final/13-route-520-riding.png",
+      "stats": {
+        "phase": "riding",
+        "ready": true,
+        "fps": 29.2,
+        "drawCalls": 449,
+        "triangles": 1777002,
+        "geometries": 275,
+        "textures": 24,
+        "pos": {
+          "x": 17.1,
+          "y": 7.8,
+          "z": -572.5
+        },
+        "speedKmh": 49.3,
+        "petals": 45,
+        "distance": 618.1,
+        "boost": 1,
+        "cameraMode": "Chase",
+        "quality": 2,
+        "photoMode": false,
+        "muted": false,
+        "modules": {
+          "sky": true,
+          "castle": true,
+          "terrain": true,
+          "path": true,
+          "vegetation": true,
+          "powerlines": true,
+          "ambient": true,
+          "collectibles": true,
+          "landmarks": true,
+          "cyclist": true,
+          "audio": true
+        }
+      }
+    },
+    {
+      "name": "14-pause",
+      "file": "screenshots/final/14-pause.png",
+      "stats": {
+        "phase": "paused",
+        "ready": true,
+        "fps": 30.2,
+        "drawCalls": 448,
+        "triangles": 1774282,
+        "geometries": 275,
+        "textures": 24,
+        "pos": {
+          "x": 17,
+          "y": 7.7,
+          "z": -573.9
+        },
+        "speedKmh": 49.2,
+        "petals": 45,
+        "distance": 619.5,
+        "boost": 1,
+        "cameraMode": "Chase",
+        "quality": 2,
+        "photoMode": false,
+        "muted": false,
+        "modules": {
+          "sky": true,
+          "castle": true,
+          "terrain": true,
+          "path": true,
+          "vegetation": true,
+          "powerlines": true,
+          "ambient": true,
+          "collectibles": true,
+          "landmarks": true,
+          "cyclist": true,
+          "audio": true
+        }
+      }
+    },
+    {
+      "name": "14b-quality-medium",
+      "file": "screenshots/final/14b-quality-medium.png",
+      "stats": {
+        "phase": "riding",
+        "ready": true,
+        "fps": 38,
+        "drawCalls": 445,
+        "triangles": 1361946,
+        "geometries": 305,
+        "textures": 24,
+        "pos": {
+          "x": 5.3,
+          "y": 6.4,
+          "z": -616.7
+        },
+        "speedKmh": 35.7,
+        "petals": 49,
+        "distance": 664,
+        "boost": 1,
+        "cameraMode": "Chase",
+        "quality": 1,
+        "photoMode": false,
+        "muted": false,
+        "modules": {
+          "sky": true,
+          "castle": true,
+          "terrain": true,
+          "path": true,
+          "vegetation": true,
+          "powerlines": true,
+          "ambient": true,
+          "collectibles": true,
+          "landmarks": true,
+          "cyclist": true,
+          "audio": true
+        }
+      }
+    },
+    {
+      "name": "15-photo",
+      "file": "screenshots/final/15-photo.png",
+      "stats": {
+        "phase": "riding",
+        "ready": true,
+        "fps": 34.6,
+        "drawCalls": 440,
+        "triangles": 1686606,
+        "geometries": 334,
+        "textures": 24,
+        "pos": {
+          "x": -2,
+          "y": 6.3,
+          "z": -643.3
+        },
+        "speedKmh": 27.1,
+        "petals": 51,
+        "distance": 691.6,
+        "boost": 1,
+        "cameraMode": "Chase",
+        "quality": 2,
+        "photoMode": true,
+        "muted": false,
+        "modules": {
+          "sky": true,
+          "castle": true,
+          "terrain": true,
+          "path": true,
+          "vegetation": true,
+          "powerlines": true,
+          "ambient": true,
+          "collectibles": true,
+          "landmarks": true,
+          "cyclist": true,
+          "audio": true
+        }
+      }
+    },
+    {
+      "name": "16-restart",
+      "file": "screenshots/final/16-restart.png",
+      "stats": {
+        "phase": "riding",
+        "ready": true,
+        "fps": 30.3,
+        "drawCalls": 466,
+        "triangles": 2976411,
+        "geometries": 363,
+        "textures": 24,
+        "pos": {
+          "x": 0,
+          "y": 10.7,
+          "z": -2.1
+        },
+        "speedKmh": 4.5,
+        "petals": 0,
+        "distance": 2.1,
+        "boost": 1,
+        "cameraMode": "Chase",
+        "quality": 2,
+        "photoMode": false,
+        "muted": false,
+        "modules": {
+          "sky": true,
+          "castle": true,
+          "terrain": true,
+          "path": true,
+          "vegetation": true,
+          "powerlines": true,
+          "ambient": true,
+          "collectibles": true,
+          "landmarks": true,
+          "cyclist": true,
+          "audio": true
+        }
+      }
+    }
+  ],
+  "steps": [],
+  "issues": [],
+  "loadMs": 977,
+  "muted": true,
+  "sustained": {
+    "fps": 31,
+    "stats": {
+      "phase": "riding",
+      "ready": true,
+      "fps": 29.5,
+      "drawCalls": 448,
+      "triangles": 1932950,
+      "geometries": 348,
+      "textures": 24,
+      "pos": {
+        "x": 5.8,
+        "y": 6.4,
+        "z": -709.1
+      },
+      "speedKmh": 48.4,
+      "petals": 55,
+      "distance": 758.5,
+      "boost": 1,
+      "cameraMode": "Chase",
+      "quality": 2,
+      "photoMode": false,
+      "muted": false,
+      "modules": {
+        "sky": true,
+        "castle": true,
+        "terrain": true,
+        "path": true,
+        "vegetation": true,
+        "powerlines": true,
+        "ambient": true,
+        "collectibles": true,
+        "landmarks": true,
+        "cyclist": true,
+        "audio": true
+      }
+    }
+  },
+  "restartCheck": {
+    "phase": "riding",
+    "pos": {
+      "x": 0,
+      "y": 10.7,
+      "z": -2.1
+    },
+    "speedKmh": 4.5,
+    "petals": 0
+  },
+  "finalStats": {
+    "phase": "riding",
+    "ready": true,
+    "fps": 30.3,
+    "drawCalls": 466,
+    "triangles": 2976411,
+    "geometries": 363,
+    "textures": 24,
+    "pos": {
+      "x": 0,
+      "y": 10.7,
+      "z": -2.1
+    },
+    "speedKmh": 4.5,
+    "petals": 0,
+    "distance": 2.1,
+    "boost": 1,
+    "cameraMode": "Chase",
+    "quality": 2,
+    "photoMode": false,
+    "muted": false,
+    "modules": {
+      "sky": true,
+      "castle": true,
+      "terrain": true,
+      "path": true,
+      "vegetation": true,
+      "powerlines": true,
+      "ambient": true,
+      "collectibles": true,
+      "landmarks": true,
+      "cyclist": true,
+      "audio": true
+    }
+  },
+  "endTime": "2026-12-15T00:43:58.817Z"
+}

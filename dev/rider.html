@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SUNWARD — Rider &amp; Cape Preview</title>
+  <link rel="icon" href="data:," />
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #f3d8a9; }
+    body { font-family: 'Avenir Next', 'Segoe UI', system-ui, sans-serif; color: #fff7e8; }
+    #stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+    #ui { position: fixed; inset: 0; pointer-events: none; }
+    .badge {
+      position: absolute; left: 26px; top: 22px;
+      text-shadow: 0 2px 14px rgba(40, 24, 8, 0.55);
+    }
+    .badge .word {
+      font-family: Georgia, 'Times New Roman', serif; font-weight: 700; letter-spacing: 0.34em;
+      font-size: 22px; line-height: 1;
+    }
+    .badge .sub { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; opacity: 0.86; margin-top: 8px; }
+    .panel {
+      position: absolute; left: 26px; bottom: 22px;
+      display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+      font-size: 11.5px; letter-spacing: 0.08em;
+    }
+    .pill {
+      background: rgba(26, 38, 30, 0.44); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 244, 222, 0.24); border-radius: 999px; padding: 7px 13px;
+      display: inline-flex; gap: 6px; align-items: center; white-space: nowrap;
+    }
+    .pill b { color: #ffd98f; font-weight: 600; letter-spacing: 0.06em; }
+    .keys {
+      position: absolute; right: 26px; bottom: 22px; text-align: right;
+      font-size: 11px; letter-spacing: 0.1em; line-height: 1.9; opacity: 0.88;
+      text-shadow: 0 1px 10px rgba(30, 18, 6, 0.7);
+    }
+    .keys kbd {
+      display: inline-block; min-width: 18px; padding: 1px 6px; margin: 0 1px;
+      border-radius: 5px; background: rgba(26, 38, 30, 0.5); border: 1px solid rgba(255, 244, 222, 0.28);
+      font-family: inherit; font-size: 10px; color: #ffd98f;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage"></canvas>
+  <div id="ui">
+    <div class="badge">
+      <div class="word">SUNWARD</div>
+      <div class="sub">Rider &amp; Cape · dev preview</div>
+    </div>
+    <div class="panel">
+      <span class="pill">state <b id="ui-state">ride</b></span>
+      <span class="pill">camera <b id="ui-view">chase</b></span>
+    </div>
+    <div class="keys">
+      <kbd>1</kbd>–<kbd>6</kbd> idle · ride · boost · turn · brake · hop<br />
+      <kbd>V</kbd> cycle camera &nbsp; <kbd>C</kbd> chase/orbit &nbsp; <kbd>R</kbd> reset cape &nbsp; <kbd>H</kbd> hide
+    </div>
+  </div>
+  <script type="module" src="./rider-preview.js"></script>
+</body>
+</html>

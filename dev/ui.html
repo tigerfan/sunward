@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>SUNWARD — UI preview</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='14' fill='%23ffcb3d'/%3E%3Cg stroke='%23ffcb3d' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M32 5v10M32 49v10M5 32h10M49 32h10M13 13l7 7M44 44l7 7M51 13l-7 7M20 44l-7 7'/%3E%3C/g%3E%3C/svg%3E" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        background: #1b2d20;
+        overflow: hidden;
+      }
+      #app {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+      }
+      #mock-scene {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: #f3c98b;
+      }
+      #mock-scene .mock-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        user-select: none;
+        pointer-events: none;
+        display: block;
+      }
+      #mock-scene .mock-rays {
+        position: absolute;
+        left: 73.6%;
+        top: 37.5%;
+        width: 70vw;
+        height: 70vw;
+        max-width: 1050px;
+        max-height: 1050px;
+        transform: translate(-50%, -50%);
+        background: radial-gradient(circle, rgba(255, 244, 200, 0.55) 0%, rgba(255, 220, 140, 0.24) 34%, rgba(255, 205, 110, 0) 68%);
+        mix-blend-mode: screen;
+        animation: mockBreathe 7s ease-in-out infinite;
+        pointer-events: none;
+      }
+      #mock-scene .mock-motes {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      #mock-scene .mock-mote {
+        position: absolute;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 248, 218, 0.95), rgba(255, 214, 120, 0.3) 65%, transparent);
+        box-shadow: 0 0 10px rgba(255, 226, 150, 0.9);
+        opacity: 0;
+        animation: mockMote 11s ease-in-out infinite;
+      }
+      #mock-scene .mock-vignette {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(120% 120% at 62% 46%, transparent 58%, rgba(20, 36, 26, 0.24) 100%);
+        pointer-events: none;
+      }
+      @keyframes mockBreathe {
+        0%,
+        100% {
+          opacity: 0.78;
+          transform: translate(-50%, -50%) scale(0.98);
+        }
+        50% {
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1.04);
+        }
+      }
+      @keyframes mockMote {
+        0% {
+          opacity: 0;
+          transform: translate(0, 8px) scale(0.7);
+        }
+        20% {
+          opacity: 0.85;
+        }
+        70% {
+          opacity: 0.55;
+        }
+        100% {
+          opacity: 0;
+          transform: translate(26px, -70px) scale(1.15);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #mock-scene .mock-rays,
+        #mock-scene .mock-mote {
+          animation: none;
+        }
+        #mock-scene .mock-mote {
+          opacity: 0.5;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div id="mock-scene" aria-hidden="true">
+        <img class="mock-bg" src="./ui-mock.svg" alt="" draggable="false" />
+        <div class="mock-rays"></div>
+        <div class="mock-motes" id="mock-motes"></div>
+        <div class="mock-vignette"></div>
+      </div>
+      <div id="ui-root"></div>
+    </div>
+    <script type="module">
+      import { createUI } from '/src/ui/ui.js';
+      import { createSoundscape } from '/src/audio/soundscape.js';
+
+      // ── Preview state ─────────────────────────────────────────────────────
+      const params = new URLSearchParams(location.search);
+      const screen = (params.get('screen') || 'title').toLowerCase();
+      const CAMERAS = ['Chase', 'Cinematic', 'Low & Fast', 'Vista'];
+      const QUALITY = ['Low', 'Medium', 'High'];
+      let cameraIdx = Math.max(0, CAMERAS.indexOf(params.get('camera') || 'Cinematic'));
+      const qParam = params.get('quality');
+      let quality = qParam !== null && [0, 1, 2].includes(+qParam) ? +qParam : 2;
+      let muted = params.get('muted') === '1';
+      let paused = false;
+      let photo = false;
+      let riding = false;
+      let startedAt = 0;
+      let holdBoost = params.get('boost') === '1';
+      let raf = 0;
+      let lastT = 0;
+      let autoBoostT = 0;
+
+      const mock = {
+        speedKmh: 29,
+        distanceM: 1240,
+        petals: 12,
+        boost: 0.62,
+        boosting: false,
+        onPath: true,
+        elapsed: 0,
+        nextPetalAt: 0,
+      };
+
+      // Decorative motes over the mock vista.
+      const motesEl = document.getElementById('mock-motes');
+      for (let i = 0; i < 12; i++) {
+        const s = document.createElement('span');
+        s.className = 'mock-mote';
+        s.style.left = `${8 + Math.random() * 84}%`;
+        s.style.top = `${32 + Math.random() * 56}%`;
+        s.style.animationDelay = `${(Math.random() * 9).toFixed(1)}s`;
+        s.style.animationDuration = `${(8 + Math.random() * 6).toFixed(1)}s`;
+        const sz = (3 + Math.random() * 4).toFixed(1);
+        s.style.width = s.style.height = `${sz}px`;
+        motesEl.appendChild(s);
+      }
+
+      const audio = createSoundscape();
+
+      const ui = createUI({
+        onStart: () => {
+          startRide();
+        },
+        onResume: () => {
+          paused = false;
+          audio.setPaused(false);
+          ui.setPaused(false);
+        },
+        onRestart: () => {
+          mock.distanceM = 0;
+          mock.petals = 0;
+          mock.speedKmh = 0;
+          mock.elapsed = 0;
+          mock.nextPetalAt = 0;
+          paused = false;
+          audio.setPaused(false);
+          ui.setPaused(false);
+          startedAt = performance.now();
+          ui.beginRide();
+          pushHud();
+        },
+        onToggleSound: () => toggleSound(),
+        onCycleCamera: () => cycleCamera(),
+        onQualityChange: (q) => {
+          quality = q;
+          ui.setQuality(q);
+          ui.toast(`Graphics · ${QUALITY[q]}`);
+        },
+        onToggleHud: () => togglePhoto(),
+      });
+
+      function pushHud() {
+        mock.onPath = Math.floor(mock.distanceM / 260) % 4 !== 3;
+        ui.setHud({
+          speedKmh: mock.speedKmh,
+          distanceM: mock.distanceM,
+          petals: mock.petals,
+          boost: mock.boost,
+          boosting: mock.boosting,
+          onPath: mock.onPath,
+          elapsed: mock.elapsed,
+        });
+      }
+
+      function startRide() {
+        riding = true;
+        paused = false;
+        photo = false;
+        startedAt = performance.now();
+        lastT = 0;
+        mock.nextPetalAt = 0;
+        audio.start();
+        audio.setMuted(muted);
+        audio.setPaused(false);
+        ui.setMuted(muted);
+        ui.beginRide();
+        pushHud();
+        if (!raf) raf = requestAnimationFrame(tick);
+      }
+
+      function toggleSound() {
+        muted = !muted;
+        if (!muted && !audio.isStarted()) audio.start();
+        audio.setMuted(muted);
+        ui.setMuted(muted);
+      }
+
+      function cycleCamera() {
+        cameraIdx = (cameraIdx + 1) % CAMERAS.length;
+        ui.setCameraMode(CAMERAS[cameraIdx]);
+        ui.toast(`Camera · ${CAMERAS[cameraIdx]}`);
+      }
+
+      function togglePhoto() {
+        if (!riding) return;
+        photo = !photo;
+        ui.setPhotoMode(photo);
+        ui.setHudVisible(!photo);
+        if (photo) paused = false;
+      }
+
+      function togglePause(force) {
+        if (!riding || photo) return;
+        paused = force !== undefined ? !!force : !paused;
+        audio.setPaused(paused);
+        ui.setPaused(paused);
+      }
+
+      function collectOne() {
+        mock.petals += 1;
+        ui.collectPulse();
+        audio.collect();
+        pushHud();
+      }
+
+      function tick(ts) {
+        raf = 0;
+        if (!riding) return;
+        const now = ts || performance.now();
+        let dt = lastT ? (now - lastT) / 1000 : 0.016;
+        lastT = now;
+        if (!(dt > 0) || dt > 0.12) dt = 0.016;
+        if (!paused && !photo) {
+          mock.elapsed += dt;
+          const t = (now - startedAt) / 1000;
+          // gentle rolling speed with a periodic tailwind boost
+          autoBoostT += dt;
+          const autoBoost = autoBoostT > 16 && autoBoostT < 18.4;
+          mock.boosting = holdBoost || autoBoost;
+          const base = 27 + Math.sin(t * 0.5) * 3.2 + Math.sin(t * 0.17 + 1) * 1.6;
+          const target = base + (mock.boosting ? 12 : 0);
+          mock.speedKmh += (Math.max(0, target) - mock.speedKmh) * (1 - Math.exp(-dt * 2.2));
+          mock.boost += ((mock.boosting ? 1 : 0.64 + Math.sin(t * 0.8) * 0.06) - mock.boost) * (1 - Math.exp(-dt * 3.5));
+          mock.boost = Math.max(0, Math.min(1, mock.boost));
+          mock.distanceM += (mock.speedKmh / 3.6) * dt;
+          if (mock.elapsed > mock.nextPetalAt && mock.nextPetalAt > 0) {
+            mock.nextPetalAt = mock.elapsed + 2.6;
+            if (!mock.boosting) collectOne();
+          } else if (mock.nextPetalAt === 0) {
+            mock.nextPetalAt = mock.elapsed + 2.6;
+          }
+          audio.setSpeed({ speed: mock.speedKmh / 3.6, onPath: mock.onPath, boosting: mock.boosting });
+          pushHud();
+        }
+        raf = requestAnimationFrame(tick);
+      }
+
+      // ── URL-driven initial state ──────────────────────────────────────────
+      ui.setMuted(muted);
+      ui.setQuality(quality);
+      ui.setCameraMode(CAMERAS[cameraIdx]);
+      ui.setLoading(0.62, 'Waking the hills…');
+
+      async function boot() {
+        if (screen === 'loading') {
+          ui.setLoading(0.64, 'Waking the hills…');
+          return;
+        }
+        // Wait briefly for the local fonts so first paint is already typeset.
+        try {
+          await Promise.race([document.fonts.ready, new Promise((res) => setTimeout(res, 900))]);
+        } catch (e) {
+          /* ignore */
+        }
+        await new Promise((res) => setTimeout(res, 100));
+        ui.ready();
+        if (screen === 'title') return;
+        await new Promise((res) => setTimeout(res, 160));
+        if (screen === 'hud' || screen === 'pause' || screen === 'photo') {
+          startRide();
+          if (screen === 'pause') {
+            await new Promise((res) => setTimeout(res, 380));
+            togglePause(true);
+          } else if (screen === 'photo') {
+            await new Promise((res) => setTimeout(res, 280));
+            togglePhoto();
+          } else if (params.get('toast')) {
+            setTimeout(() => ui.toast(params.get('toast')), 700);
+          }
+        }
+      }
+
+      // ── Preview keyboard (mirrors what main will wire) ───────────────────
+      window.addEventListener('keydown', (e) => {
+        if (e.repeat) {
+          return;
+        }
+        if (e.code === 'Escape') {
+          if (photo) togglePhoto();
+          else if (riding) togglePause();
+          return;
+        }
+        if (e.code === 'KeyM') {
+          toggleSound();
+          return;
+        }
+        if (!riding) return;
+        if (e.code === 'KeyH') {
+          togglePhoto();
+          return;
+        }
+        if (photo) return;
+        if (e.code === 'KeyC') cycleCamera();
+        else if (e.code === 'KeyB') collectOne();
+        else if (e.code === 'KeyE') audio.boostStart();
+        else if (e.code === 'KeyR') audio.land();
+        else if (e.code === 'Space') {
+          e.preventDefault();
+          audio.jump();
+          setTimeout(() => audio.land(), 320);
+        } else if (e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.key === 'Shift') {
+          holdBoost = true;
+          audio.boostStart();
+        }
+      });
+      window.addEventListener('keyup', (e) => {
+        if (e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.key === 'Shift') holdBoost = false;
+      });
+
+      window.__PREVIEW__ = {
+        ui,
+        audio,
+        state: () => ({ screen, riding, paused, photo, muted, quality, camera: CAMERAS[cameraIdx], mock: { ...mock } }),
+        start: startRide,
+        pause: () => togglePause(true),
+        resume: () => togglePause(false),
+        collect: collectOne,
+        boost: () => audio.boostStart(),
+        jump: () => audio.jump(),
+        land: () => audio.land(),
+        camera: cycleCamera,
+        sound: toggleSound,
+        photo: togglePhoto,
+        setSpeed: (v) => {
+          mock.speedKmh = v;
+          pushHud();
+        },
+      };
+
+      window.__SUNWARD__ = {
+        stats: () => ({
+          ...window.__PREVIEW__.state(),
+          ui: ui.getState ? ui.getState() : null,
+          audio: audio.debug ? audio.debug() : null,
+        }),
+      };
+
+      boot().catch((err) => console.error('[ui-preview] boot failed', err));
+    </script>
+  </body>
+</html>
