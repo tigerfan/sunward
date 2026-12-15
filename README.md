@@ -12,17 +12,26 @@ Everything you see and hear is generated procedurally at runtime — terrain, pa
 
 ## Play
 
+### Option A — just double-click (no server needed)
+
+Open **[`sunward.html`](sunward.html)** — a single self-contained 1.8 MB file that bundles the app, CSS and fonts and runs straight from disk (`file://`). No install, no server, no CORS issues. It is rebuilt automatically by `npm run build`.
+
+> If you open the project's `index.html` straight from disk instead, it automatically forwards to `sunward.html` (Vite's ES-module entry cannot run under `file://`, which is what causes the “blocked by CORS policy” message). Both paths now work offline with a clean console.
+
+### Option B — dev server (hot reload)
+
 Requires Node 20+ (built and tested on Node 26, macOS Apple Silicon).
 
 ```bash
 npm install
-npm run dev        # http://127.0.0.1:5173
+npm start          # starts Vite and opens http://127.0.0.1:5173
+# or: npm run dev  # http://127.0.0.1:5173
 ```
 
-Production build:
+### Option C — production build
 
 ```bash
-npm run build
+npm run build      # writes dist/ and refreshes sunward.html
 npm run preview    # http://127.0.0.1:4173
 ```
 
@@ -143,7 +152,10 @@ Production boot-to-title is ~0.8–1.0 s on the same machine. (The build box was
 ## Architecture
 
 ```
-index.html                 page shell, base canvas/UI styling
+index.html                 Vite entry (auto-forwards to sunward.html if opened via file://)
+sunward.html               self-contained offline build — double-click to play, no server needed
+vite.standalone.config.js  Vite config for the single-file IIFE bundle
+scripts/build-standalone.mjs  inlines app + CSS + fonts into sunward.html
 src/main.js                orchestration: boot, loops, physics wiring, camera, HUD, audio, input, debug API
 src/core/
   noise.js                 deterministic hash/value noise/fbm helpers
@@ -183,6 +195,7 @@ Dev preview stages (also served by Vite) for inspecting modules in isolation:
 ### Verification
 
 - **Production QA** — `npm run build && npm run preview`, then `node scripts/qa.mjs --url http://127.0.0.1:4173/ --outdir screenshots/final`: boot, title, click-start, cruise, boost, hop, all four cameras, off-road, mouse orbit, mute, teleports to −240 m and −520 m, pause, quality switch, photo mode, sustained FPS and restart. **All steps pass, console clean**; report at [`screenshots/final/report.json`](screenshots/final/report.json).
+- **Offline / file:// play** — opened `sunward.html` directly from disk in Chromium: boots to title, starts a ride, collects sunpetals and reaches 48 km/h with a **clean console**. Opening `index.html` from disk forwards to `sunward.html` and also boots cleanly (`screenshots/final/23-standalone-file-title.png`, `24-standalone-file-ride.png`, `25-index-file-redirect.png`).
 - **UI/audio live contract** — `node dev/ui-live-test.mjs` (dev server): **26/26** checks pass (CTA, keyboard focus guard, audio signal RMS/peak, pause ducking, camera/quality/sound controls, photo mode, restart, console clean).
 - **UI unit/preview** — `node dev/ui-test.mjs`: 86/86 pass (states, focus, audio graph, API edge cases, reduced motion, responsive bounds).
 - **Input edge cases** — `node scripts/edge-test.mjs`: Enter-start, mute, orbit + recenter, wheel zoom, photo Esc, pause H-ignore, pause quality button, R reset — all pass.
@@ -200,6 +213,8 @@ Dev preview stages (also served by Vite) for inspecting modules in isolation:
 - **Sky** is deliberately painterly/soft: cumulus are raymarched at a quality-scaled target resolution with a 9-tap filter to keep the whole scene at 60 fps; the cloud billows are soft-edged rather than crisp photoreal.
 - **Endlessness**: the authored trail table spans 20 km ahead and 2 km behind the start; past that the path extrapolates smoothly and the world keeps streaming indefinitely.
 - **Playwright scripts** point at the Chromium build cached in `~/Library/Caches/ms-playwright/chromium-1228`; set `CHROME_EXE` to override.
+- **Opening `index.html` directly from disk** works by forwarding to `sunward.html`; the Vite entry itself needs HTTP (`npm start` / `npm run preview`). For the smoothest offline launch, open `sunward.html` directly.
+- **`sunward.html`** is ~1.8 MB because all locally bundled font weights are inlined as data URLs; it needs no network connection.
 
 ---
 

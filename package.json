@@ -3,14 +3,16 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Sunward \u2014 an endless third-person cycling odyssey through sunflower hills and floating castles.",
+  "description": "Sunward — an endless third-person cycling odyssey through sunflower hills and floating castles.",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173",
-    "build": "vite build",
+    "build": "vite build && node scripts/build-standalone.mjs",
     "preview": "vite preview --host 127.0.0.1 --port 4173",
     "qa": "node scripts/qa.mjs",
     "shot": "node scripts/shot.mjs",
-    "preview:prod": "vite preview --host 127.0.0.1 --port 4173"
+    "preview:prod": "vite preview --host 127.0.0.1 --port 4173",
+    "start": "vite --host 127.0.0.1 --port 5173 --open",
+    "build:standalone": "node scripts/build-standalone.mjs"
   },
   "dependencies": {
     "@fontsource/caveat": "^5.3.1",
