@@ -10,7 +10,20 @@ Everything you see and hear is generated procedurally at runtime — terrain, pa
 
 ---
 
-## Play
+## ▶ Play online now
+
+### **[https://tigerfan.github.io/sunward/](https://tigerfan.github.io/sunward/)**
+
+No install, no sign-up — open the link in a desktop browser (Chrome, Edge, Safari or Firefox with WebGL2), click **Begin the Ride**, and hold **W** to ride into the golden hills.
+
+**在线试玩：[tigerfan.github.io/sunward](https://tigerfan.github.io/sunward/)** · 无需安装，打开即玩；推荐桌面版 Chrome / Edge / Safari（支持 WebGL2），按 **W** 即可沿小路骑行。
+
+- GitHub repository: **[github.com/tigerfan/sunward](https://github.com/tigerfan/sunward)** (public)
+- Offline single-file version: [`sunward.html`](sunward.html) — double-click to play with no network or server.
+
+---
+
+## Play locally
 
 ### Option A — just double-click (no server needed)
 
@@ -34,6 +47,16 @@ npm start          # starts Vite and opens http://127.0.0.1:5173
 npm run build      # writes dist/ and refreshes sunward.html
 npm run preview    # http://127.0.0.1:4173
 ```
+
+### Deploying the public demo
+
+The live site is served by GitHub Pages from the `gh-pages` branch of [tigerfan/sunward](https://github.com/tigerfan/sunward). To rebuild and publish:
+
+```bash
+npm run deploy     # builds dist/ (relative paths), pushes it to gh-pages
+```
+
+`vite.config.js` uses `base: './'`, so the exact same `dist/` works at a domain root, under `/sunward/` on GitHub Pages, or behind any static file server.
 
 Click **Begin the Ride** (or press **Enter** / **Space**). The title screen is a live shot: the rider is already gently rolling down the trail while the camera drifts, so the world is fully alive before you take the handlebars.
 
@@ -154,8 +177,10 @@ Production boot-to-title is ~0.8–1.0 s on the same machine. (The build box was
 ```
 index.html                 Vite entry (auto-forwards to sunward.html if opened via file://)
 sunward.html               self-contained offline build — double-click to play, no server needed
+vite.config.js             main Vite build (relative base for GitHub Pages)
 vite.standalone.config.js  Vite config for the single-file IIFE bundle
 scripts/build-standalone.mjs  inlines app + CSS + fonts into sunward.html
+scripts/deploy-pages.sh    builds dist/ and publishes it to the gh-pages branch
 src/main.js                orchestration: boot, loops, physics wiring, camera, HUD, audio, input, debug API
 src/core/
   noise.js                 deterministic hash/value noise/fbm helpers

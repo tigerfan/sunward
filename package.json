@@ -12,7 +12,8 @@
     "shot": "node scripts/shot.mjs",
     "preview:prod": "vite preview --host 127.0.0.1 --port 4173",
     "start": "vite --host 127.0.0.1 --port 5173 --open",
-    "build:standalone": "node scripts/build-standalone.mjs"
+    "build:standalone": "node scripts/build-standalone.mjs",
+    "deploy": "bash scripts/deploy-pages.sh"
   },
   "dependencies": {
     "@fontsource/caveat": "^5.3.1",
