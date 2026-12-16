@@ -220,6 +220,7 @@ Dev preview stages (also served by Vite) for inspecting modules in isolation:
 ### Verification
 
 - **Production QA** — `npm run build && npm run preview`, then `node scripts/qa.mjs --url http://127.0.0.1:4173/ --outdir screenshots/final`: boot, title, click-start, cruise, boost, hop, all four cameras, off-road, mouse orbit, mute, teleports to −240 m and −520 m, pause, quality switch, photo mode, sustained FPS and restart. **All steps pass, console clean**; report at [`screenshots/final/report.json`](screenshots/final/report.json).
+- **Live GitHub Pages demo** — after deploying `gh-pages`, opened **https://tigerfan.github.io/sunward/** in Chromium: boots to title in ~1 s, rides at ~48 km/h (~63 fps, High, 1440×900), collects sunpetals and runs with a **clean console** (`screenshots/final/28-github-pages-live-title.png`, `29-github-pages-live-ride.png`). The same `dist/` was also verified under a local `/sunward/` subpath.
 - **Offline / file:// play** — opened `sunward.html` directly from disk in Chromium: boots to title, starts a ride, collects sunpetals and reaches 48 km/h with a **clean console**. Opening `index.html` from disk forwards to `sunward.html` and also boots cleanly (`screenshots/final/23-standalone-file-title.png`, `24-standalone-file-ride.png`, `25-index-file-redirect.png`).
 - **UI/audio live contract** — `node dev/ui-live-test.mjs` (dev server): **26/26** checks pass (CTA, keyboard focus guard, audio signal RMS/peak, pause ducking, camera/quality/sound controls, photo mode, restart, console clean).
 - **UI unit/preview** — `node dev/ui-test.mjs`: 86/86 pass (states, focus, audio graph, API edge cases, reduced motion, responsive bounds).
@@ -244,3 +245,5 @@ Dev preview stages (also served by Vite) for inspecting modules in isolation:
 ---
 
 Built as a collaborative Agent Teams project: lead/integration, sky/mountains/castle, flora, rider/cape, infrastructure/ambient, UI/audio — with Three.js r187 and locally bundled fonts. Every hill, cloud, sunflower, brick and note is procedural.
+
+**Links:** [▶ Play online](https://tigerfan.github.io/sunward/) · [GitHub: tigerfan/sunward](https://github.com/tigerfan/sunward) · [Offline single file](sunward.html)
